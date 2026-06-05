@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+
+# Gradle / Kotlin
+.gradle/
+.kotlin/
+build/
+**/build/
+
+# Local environment
+local.properties
+
+# Android build artifacts
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Signing keys and release config
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+
+# Logs
+*.log
