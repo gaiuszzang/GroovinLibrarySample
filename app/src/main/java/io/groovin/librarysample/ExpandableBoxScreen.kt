@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -34,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -47,30 +49,23 @@ data class Car(
     val brand: String,
     val year: Int,
     val engine: String,
-    val price: String
+    val price: String,
+    val color: Color
 )
 
 val carList = listOf(
-    Car("Model S Plaid", "Tesla", 2024, "Electric (Tri-Motor)", "$89,990"),
-    Car("911 Turbo S", "Porsche", 2024, "3.8L Biturbo Flat-6", "$216,200"),
-    Car("Taycan Turbo GT", "Porsche", 2024, "Electric (Dual-Motor)", "$195,000"),
-    Car("Model 3 Performance", "Tesla", 2024, "Electric (Dual-Motor)", "$45,990"),
-    Car("Mustang GT500", "Ford", 2024, "5.2L Supercharged V8", "$79,090"),
-    Car("Corvette Z06", "Chevrolet", 2024, "5.5L Flat-Plane V8", "$109,295"),
-    Car("AMG GT 63 S", "Mercedes-Benz", 2024, "4.0L Biturbo V8", "$161,900"),
-    Car("M3 Competition", "BMW", 2024, "3.0L Biturbo Inline-6", "$75,900"),
-    Car("RS7 Performance", "Audi", 2024, "4.0L Biturbo V8", "$125,900"),
-    Car("NSX Type S", "Acura", 2023, "3.5L Twin-Turbo V6 Hybrid", "$169,500"),
-    Car("Giulia Quadrifoglio", "Alfa Romeo", 2024, "2.9L Twin-Turbo V6", "$82,900"),
-    Car("F8 Tributo", "Ferrari", 2024, "3.9L Twin-Turbo V8", "$280,000"),
-    Car("Huracan Evo", "Lamborghini", 2024, "5.2L Naturally-Aspirated V10", "$261,274"),
-    Car("720S", "McLaren", 2024, "4.0L Twin-Turbo V8", "$299,000"),
-    Car("Panamera GTS", "Porsche", 2024, "4.0L Biturbo V8", "$127,200"),
-    Car("Continental GT Speed", "Bentley", 2024, "6.0L Twin-Turbo W12", "$274,900"),
-    Car("DB12", "Aston Martin", 2024, "4.0L Twin-Turbo V8", "$245,000"),
-    Car("Urus S", "Lamborghini", 2024, "4.0L Twin-Turbo V8", "$238,450"),
-    Car("Cayenne Turbo E-Hybrid", "Porsche", 2024, "4.0L Biturbo V8 Hybrid", "$163,500"),
-    Car("GR Supra 3.0", "Toyota", 2024, "3.0L Turbocharged Inline-6", "$58,595"),
+    Car("Model S Plaid", "Tesla", 2024, "Electric (Tri-Motor)", "$89,990", Color(0xFF1565C0)),
+    Car("911 Turbo S", "Porsche", 2024, "3.8L Biturbo Flat-6", "$216,200", Color(0xFFD32F2F)),
+    Car("Taycan Turbo GT", "Porsche", 2024, "Electric (Dual-Motor)", "$195,000", Color(0xFF6A1B9A)),
+    Car("Model 3 Performance", "Tesla", 2024, "Electric (Dual-Motor)", "$45,990", Color(0xFF00838F)),
+    Car("Mustang GT500", "Ford", 2024, "5.2L Supercharged V8", "$79,090", Color(0xFFEF6C00)),
+    Car("Corvette Z06", "Chevrolet", 2024, "5.5L Flat-Plane V8", "$109,295", Color(0xFF2E7D32)),
+    Car("AMG GT 63 S", "Mercedes-Benz", 2024, "4.0L Biturbo V8", "$161,900", Color(0xFF5D4037)),
+    Car("M3 Competition", "BMW", 2024, "3.0L Biturbo Inline-6", "$75,900", Color(0xFF3949AB)),
+    Car("RS7 Performance", "Audi", 2024, "4.0L Biturbo V8", "$125,900", Color(0xFFAD1457)),
+    Car("NSX Type S", "Acura", 2023, "3.5L Twin-Turbo V6 Hybrid", "$169,500", Color(0xFF9E9D24)),
+    Car("Giulia Quadrifoglio", "Alfa Romeo", 2024, "2.9L Twin-Turbo V6", "$82,900", Color(0xFF00897B)),
+    Car("F8 Tributo", "Ferrari", 2024, "3.9L Twin-Turbo V8", "$280,000", Color(0xFFC62828)),
 )
 
 @Composable
@@ -165,7 +160,12 @@ private fun CarDetailContent(car: Car, onBack: () -> Unit) {
                     .background(MaterialTheme.colorScheme.surfaceVariant),
                 contentAlignment = Alignment.Center
             ) {
-                Text(text = "🚗", fontSize = 72.sp)
+                Icon(
+                    imageVector = Icons.Filled.DirectionsCar,
+                    contentDescription = "${car.brand} ${car.name}",
+                    tint = car.color,
+                    modifier = Modifier.size(96.dp)
+                )
             }
             Spacer(Modifier.height(20.dp))
             Text(

@@ -26,6 +26,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -36,6 +38,8 @@ import io.groovin.encrypthelper.KeyType
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EncryptHelperScreen(onBack: () -> Unit) {
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
     val encryptHelper = remember {
         EncryptHelperFactory.create("sample_aes_gcm_key", KeyType.AES_GCM_256)
     }
@@ -84,6 +88,8 @@ fun EncryptHelperScreen(onBack: () -> Unit) {
             Spacer(Modifier.height(12.dp))
             Button(
                 onClick = {
+                    focusManager.clearFocus()
+                    keyboardController?.hide()
                     errorMessage = ""
                     encryptedText = runCatching {
                         encryptHelper.toEncrypt(plainText)
@@ -120,6 +126,8 @@ fun EncryptHelperScreen(onBack: () -> Unit) {
                 Spacer(Modifier.height(12.dp))
                 Button(
                     onClick = {
+                        focusManager.clearFocus()
+                        keyboardController?.hide()
                         errorMessage = ""
                         decryptedText = runCatching {
                             encryptHelper.toDecrypt(encryptedText)

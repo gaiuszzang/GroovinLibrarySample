@@ -234,59 +234,62 @@ private fun ArticleActionBar(
     onCommentClick: () -> Unit,
     onShareClick: () -> Unit
 ) {
-    Surface(
-        tonalElevation = 3.dp,
-        shadowElevation = 6.dp,
-        color = MaterialTheme.colorScheme.surface
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .navigationBarsPadding()
+    Box(modifier = Modifier.fillMaxWidth()) {
+        Surface(
+            tonalElevation = 3.dp,
+            shadowElevation = 6.dp,
+            color = MaterialTheme.colorScheme.surface
         ) {
-            Row(
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-                horizontalArrangement = Arrangement.SpaceAround,
-                verticalAlignment = Alignment.CenterVertically
+                    .navigationBarsPadding()
             ) {
-                ActionItem(
-                    label = if (liked) "Liked" else "Like",
-                    onClick = onLikeClick
-                ) {
-                    Icon(
-                        imageVector = if (liked) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
-                        contentDescription = "Like",
-                        tint = if (liked) Color(0xFFE53935) else MaterialTheme.colorScheme.onSurface
-                    )
-                }
-                ActionItem(
-                    label = "Comment",
-                    onClick = onCommentClick
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.Comment,
-                        contentDescription = "Comment"
-                    )
-                }
-                ActionItem(
-                    label = "Share",
-                    onClick = onShareClick
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Share,
-                        contentDescription = "Share"
-                    )
-                }
-            }
-            if (tooltipVisible) {
-                CommentTooltip(
+                Row(
                     modifier = Modifier
-                        .align(Alignment.TopCenter)
-                        .offset(y = (-44).dp)
-                )
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.SpaceAround,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    ActionItem(
+                        label = "Like",
+                        onClick = onLikeClick
+                    ) {
+                        Icon(
+                            imageVector = if (liked) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+                            contentDescription = "Like",
+                            tint = if (liked) Color(0xFFE53935) else MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                    ActionItem(
+                        label = "Comment",
+                        onClick = onCommentClick
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Outlined.Comment,
+                            contentDescription = "Comment"
+                        )
+                    }
+                    ActionItem(
+                        label = "Share",
+                        onClick = onShareClick
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Share,
+                            contentDescription = "Share"
+                        )
+                    }
+                }
             }
+        }
+        // Keep the tooltip outside Surface, which clips content to its shape.
+        if (tooltipVisible) {
+            CommentTooltip(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .offset(y = (-44).dp)
+            )
         }
     }
 }
